@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Promo Code Generation Request — MySuperMe</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C8A96E;
+    --gold-light: #E8D5A8;
+    --dark: #1A1A1A;
+    --mid: #3D3D3D;
+    --soft: #6B6B6B;
+    --bg: #F9F6F1;
+    --white: #FFFFFF;
+    --border: #DDD5C4;
+    --accent: #2A5F4F;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--dark);
+    min-height: 100vh;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 32px 16px;
+  }
+
+  .page {
+    width: 100%;
+    max-width: 760px;
+  }
+
+  /* HEADER */
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1.5px solid var(--border);
+  }
+
+  .brand {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .brand-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    color: var(--dark);
+    letter-spacing: -0.3px;
+  }
+
+  .brand-sub {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-top: 2px;
+  }
+
+  .doc-meta {
+    text-align: right;
+    font-size: 11px;
+    color: var(--soft);
+    line-height: 1.6;
+  }
+
+  .doc-meta strong {
+    color: var(--mid);
+    font-weight: 600;
+  }
+
+  /* TITLE BLOCK */
+  .title-block {
+    margin-bottom: 20px;
+  }
+
+  .form-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 26px;
+    color: var(--dark);
+    letter-spacing: -0.5px;
+    line-height: 1.2;
+  }
+
+  .form-title em {
+    color: var(--accent);
+    font-style: italic;
+  }
+
+  .form-subtitle {
+    font-size: 12px;
+    color: var(--soft);
+    margin-top: 4px;
+    font-weight: 400;
+    letter-spacing: 0.2px;
+  }
+
+  /* FORM CARD */
+  .form-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 28px 32px;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.04);
+  }
+
+  /* SECTION */
+  .section {
+    margin-bottom: 22px;
+  }
+
+  .section:last-of-type {
+    margin-bottom: 0;
+  }
+
+  .section-label {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* GRID */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+  .grid-1-2 { display: grid; grid-template-columns: 1fr 2fr; gap: 12px; }
+  .span-2 { grid-column: span 2; }
+
+  /* FIELD */
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--mid);
+    letter-spacing: 0.3px;
+  }
+
+  label .req {
+    color: var(--gold);
+    margin-left: 2px;
+  }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="number"],
+  input[type="date"],
+  select,
+  textarea {
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 8px 11px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    color: var(--dark);
+    background: var(--bg);
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+    width: 100%;
+  }
+
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(200,169,110,0.12);
+    background: var(--white);
+  }
+
+  textarea {
+    resize: none;
+    height: 52px;
+  }
+
+  /* RADIO / CHECKBOX GROUP */
+  .option-group {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 2px;
+  }
+
+  .option-chip {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 5px 12px;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-size: 12px;
+    color: var(--mid);
+    font-weight: 500;
+  }
+
+  .option-chip:has(input:checked) {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--white);
+  }
+
+  .option-chip input {
+    display: none;
+  }
+
+  /* INLINE ROW */
+  .inline-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .inline-row label {
+    white-space: nowrap;
+  }
+
+  .small-input {
+    width: 80px !important;
+  }
+
+  .unit-label {
+    font-size: 12px;
+    color: var(--soft);
+  }
+
+  /* DIVIDER */
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 20px 0;
+  }
+
+  /* SIGNATURE ROW */
+  .sig-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 12px;
+    margin-top: 16px;
+  }
+
+  /* SUBMIT */
+  .actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+  }
+
+  .btn-reset {
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 8px 20px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--soft);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .btn-reset:hover { border-color: var(--mid); color: var(--mid); }
+
+  .btn-submit {
+    background: var(--accent);
+    border: none;
+    border-radius: 5px;
+    padding: 9px 28px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--white);
+    cursor: pointer;
+    transition: all 0.15s;
+    letter-spacing: 0.2px;
+  }
+
+  .btn-submit:hover { background: #1e4a3c; }
+
+  /* NOTICE */
+  .notice {
+    font-size: 10px;
+    color: var(--soft);
+    font-style: italic;
+    text-align: center;
+    margin-top: 14px;
+    line-height: 1.5;
+  }
+
+  @media print {
+    body { padding: 0; background: white; }
+    .form-card { box-shadow: none; border: 1px solid #ccc; }
+    .actions { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="brand">
+      <span class="brand-name">MySuperMe</span>
+      <span class="brand-sub">Internal Operations · Code Management</span>
+    </div>
+    <div class="doc-meta">
+      <strong>FORM REF: SME-CODE-001</strong><br>
+      Confidential — Internal Use Only<br>
+      Revision 1.0 · March 2026
+    </div>
+  </div>
+
+  <!-- TITLE -->
+  <div class="title-block">
+    <div class="form-title">Promotional Code <em>Generation Request</em></div>
+    <div class="form-subtitle">MySuperMe platform · App Store / Google Play / my.superme.com · To be submitted to the Operations team for processing.</div>
+  </div>
+
+  <!-- FORM -->
+  <div class="form-card">
+
+    <!-- A. REQUESTER INFO -->
+    <div class="section">
+      <div class="section-label">A — Requester Information</div>
+      <div class="grid-2">
+        <div class="field">
+          <label>Full Name <span class="req">*</span></label>
+          <input type="text" placeholder="Jane Smith">
+        </div>
+        <div class="field">
+          <label>Email Address <span class="req">*</span></label>
+          <input type="email" placeholder="jane@superme.com">
+        </div>
+        <div class="field">
+          <label>Department / Team <span class="req">*</span></label>
+          <select>
+            <option value="">Select…</option>
+            <option>Marketing</option>
+            <option>Sales</option>
+            <option>Partnerships</option>
+            <option>Customer Success</option>
+            <option>Product</option>
+            <option>Executive</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Request Date <span class="req">*</span></label>
+          <input type="date">
+        </div>
+      </div>
+    </div>
+
+    <!-- B. CODE TYPE -->
+    <div class="section">
+      <div class="section-label">B — Code Type</div>
+      <div class="field">
+        <label>Select Code Type <span class="req">*</span></label>
+        <div class="option-group">
+          <label class="option-chip"><input type="radio" name="code_type" value="gift"> 🎁 Gift Voucher</label>
+          <label class="option-chip"><input type="radio" name="code_type" value="discount"> 🏷 Discount (%)</label>
+          <label class="option-chip"><input type="radio" name="code_type" value="trial"> ⏱ Free Trial Access</label>
+          <label class="option-chip"><input type="radio" name="code_type" value="partner"> 🤝 Partner Code</label>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:12px;">
+        <div class="field">
+          <label>Discount / Value <span class="req">*</span></label>
+          <div class="inline-row">
+            <input type="number" class="small-input" placeholder="e.g. 20" min="1" max="100">
+            <select style="width:auto;">
+              <option>% off session</option>
+              <option>% off subscription</option>
+              <option>€ value</option>
+              <option>$ value</option>
+              <option>Free session</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label>Applicable Platform <span class="req">*</span></label>
+          <div class="option-group">
+            <label class="option-chip"><input type="checkbox" value="ios"> iOS</label>
+            <label class="option-chip"><input type="checkbox" value="android"> Android</label>
+            <label class="option-chip"><input type="checkbox" value="web"> Web</label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- C. QUANTITY & VALIDITY -->
+    <div class="section">
+      <div class="section-label">C — Quantity & Validity</div>
+      <div class="grid-3">
+        <div class="field">
+          <label>Number of Codes <span class="req">*</span></label>
+          <input type="number" placeholder="e.g. 50" min="1">
+        </div>
+        <div class="field">
+          <label>Valid From <span class="req">*</span></label>
+          <input type="date">
+        </div>
+        <div class="field">
+          <label>Expires On <span class="req">*</span></label>
+          <input type="date">
+        </div>
+        <div class="field">
+          <label>Max Uses / Code <span class="req">*</span></label>
+          <select>
+            <option>Single use</option>
+            <option>2 uses</option>
+            <option>5 uses</option>
+            <option>Unlimited</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Code Prefix (optional)</label>
+          <input type="text" placeholder="e.g. SUPER25" maxlength="10">
+        </div>
+        <div class="field">
+          <label>New Users Only?</label>
+          <div class="option-group" style="margin-top:4px;">
+            <label class="option-chip"><input type="radio" name="new_user" value="yes"> Yes</label>
+            <label class="option-chip"><input type="radio" name="new_user" value="no"> No</label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- D. CONTEXT & PURPOSE -->
+    <div class="section">
+      <div class="section-label">D — Business Context</div>
+      <div class="grid-2">
+        <div class="field">
+          <label>Campaign / Initiative Name</label>
+          <input type="text" placeholder="e.g. Spring Launch 2026">
+        </div>
+        <div class="field">
+          <label>Target Audience</label>
+          <input type="text" placeholder="e.g. Newsletter subscribers, B2B partners…">
+        </div>
+        <div class="field span-2">
+          <label>Additional Notes or Instructions</label>
+          <textarea placeholder="Any specific conditions, distribution channel, or technical constraints…"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- E. APPROVAL -->
+    <div class="section">
+      <div class="section-label">E — Approval</div>
+      <div class="sig-row">
+        <div class="field">
+          <label>Approved By (Manager) <span class="req">*</span></label>
+          <input type="text" placeholder="Full name">
+        </div>
+        <div class="field">
+          <label>Signature</label>
+          <input type="text" placeholder="________________________">
+        </div>
+        <div class="field">
+          <label>Approval Date</label>
+          <input type="date">
+        </div>
+      </div>
+    </div>
+
+    <!-- ACTIONS -->
+    <div class="actions">
+      <button class="btn-reset" type="reset" onclick="document.querySelectorAll('input,select,textarea').forEach(e=>e.value='')">Reset</button>
+      <button class="btn-submit" onclick="window.print()">Submit / Print</button>
+    </div>
+
+  </div>
+
+  <p class="notice">⚠ This form is strictly confidential and reserved for internal MySuperMe / Supermi My Entourage team use.<br>Codes must not be distributed externally before receiving manager approval (Section E).</p>
+
+</div>
+</body>
+</html>
